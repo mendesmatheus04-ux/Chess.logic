@@ -44,11 +44,19 @@ const DESAFIOS = [
   },
   {
     titulo: "3. Salve a Dama!",
-    descricao: "O Bispo preto está mirando na sua Dama branca. Tire a Dama do perigo!",
+    descricao: "O Bispo preto está mirando na sua Dama branca. Salve a Dama (ou elimine a ameaça)!",
     pecas: { "4-4": "wQ", "1-1": "bB", "7-4": "wK", "0-4": "bK" },
-    solucao: { origem: "4-4", destinos: ["4-3", "4-5", "4-2", "4-6", "4-1", "4-7", "4-0", "3-4", "2-4", "5-4", "6-4", "3-5", "5-3", "6-2"] },
-    explicacaoAcerto: "Boa visão! O Bispo só anda nas diagonais, então sair da diagonal resolveu o problema.",
-    explicacaoErro: "Atenção! O Bispo ataca na diagonal. Se ficar na mesma diagonal, a Dama será capturada."
+    solucao: {
+      origem: "4-4",
+      destinos: [
+        "1-1", // Captura o Bispo atacante (melhor jogada!)
+        "4-3", "4-5", "4-2", "4-6", "4-1", "4-7", "4-0",
+        "3-4", "2-4", "5-4", "6-4",
+        "3-5", "2-6", "1-7", "5-3", "6-2", "7-1"
+      ]
+    },
+    explicacaoAcerto: "Excelente visão! Capturar o Bispo atacante (ou sair da diagonal dele) salvou sua Dama!",
+    explicacaoErro: "Atenção! O Bispo ataca na diagonal. Se continuar nessa diagonal sem capturá-lo, a Dama será perdida."
   },
   {
     titulo: "4. O Salto do Cavalo",
@@ -59,12 +67,12 @@ const DESAFIOS = [
     explicacaoErro: "Lembre-se: o Cavalo anda duas casas numa direção e uma para o lado (em L)."
   },
   {
-    titulo: "5. Escudo Protetor",
-    descricao: "Seu Rei está em xeque pela Torre preta na última fila. Use a Torre branca para entrar na frente e bloquear o ataque!",
-    pecas: { "7-6": "wK", "6-5": "wP", "6-6": "wP", "6-7": "wP", "7-0": "bR", "5-3": "wR", "0-0": "bK" },
-    solucao: { origem: "5-3", destinos: ["7-3"] },
-    explicacaoAcerto: "Ótima defesa! Quando o Rei não tem saída, colocar uma peça no caminho bloqueia o ataque.",
-    explicacaoErro: "Seu Rei está preso pelos próprios peões. Desça a Torre branca até a fileira 1 para fechar a passagem!"
+    titulo: "5. Defesa na Diagonal!",
+    descricao: "Seu Rei está em xeque pela Torre preta na coluna 'e'. Use seu Bispo branco para capturar a Torre atacante!",
+    pecas: { "7-4": "wK", "0-4": "bR", "3-1": "wB", "0-0": "bK" },
+    solucao: { origem: "3-1", destinos: ["0-4"] },
+    explicacaoAcerto: "Jogada limpa! O Bispo branco cruzou a diagonal de b5 até e8 e eliminou a Torre que dava xeque.",
+    explicacaoErro: "Olhe a diagonal do seu Bispo em b5: ele consegue alcançar e capturar a Torre preta lá em e8!"
   },
   {
     titulo: "6. Captura Defensiva",
@@ -99,12 +107,12 @@ const DESAFIOS = [
     explicacaoErro: "Veja que o seu Bispo em e4 está tampando a linha da Torre até o Rei preto. Mova o Bispo capturando a Dama!"
   },
   {
-    titulo: "10. Desafio Final: Mate com Apoio",
-    descricao: "Use a Dama branca junto com o Rei para dar xeque-mate no Rei preto!",
-    pecas: { "0-4": "bK", "2-4": "wK", "3-0": "wQ" },
-    solucao: { origem: "3-0", destinos: ["1-4"] },
-    explicacaoAcerto: "Parabéns! Você completou os 10 desafios e dominou o raciocínio lógico no tabuleiro!",
-    explicacaoErro: "Quase lá! Coloque a Dama bem na frente do Rei preto (e7), onde o seu Rei branco protege ela."
+    titulo: "10. Desafio Final: Mate no Canto",
+    descricao: "O Rei preto está encurralado no canto. Dê xeque-mate usando a Dama branca com a proteção do seu Cavalo!",
+    pecas: { "0-7": "bK", "1-7": "bP", "2-5": "wN", "5-6": "wQ", "7-4": "wK" },
+    solucao: { origem: "5-6", destinos: ["0-6"] },
+    explicacaoAcerto: "Xeque-mate perfeito! Em g8 a Dama ataca o Rei preto, está protegida pelo Cavalo em f6 e o Rei não tem para onde fugir!",
+    explicacaoErro: "Suba a Dama pela coluna 'g' até g8: lá ela fica colada no Rei preto e protegida pelo seu Cavalo!"
   }
 ];
 
