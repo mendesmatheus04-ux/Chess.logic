@@ -85,18 +85,18 @@ const DESAFIOS = [
   {
     titulo: "8. Ataque Duplo (Garfo)",
     descricao: "Mova seu Cavalo para dar xeque no Rei preto E ameaçar a Torre preta ao mesmo tempo!",
-    pecas: { "4-4": "wN", "0-6": "bK", "0-2": "bR", "7-4": "wK" },
-    solucao: { origem: "4-4", destinos: ["2-5", "2-3"] },
+    pecas: { "3-3": "wN", "0-6": "bK", "0-2": "bR", "7-4": "wK" },
+    solucao: { origem: "3-3", destinos: ["1-4"] },
     explicacaoAcerto: "Jogada de mestre! Esse ataque duplo se chama 'Garfo': o Rei precisa fugir e você ganha a Torre.",
     explicacaoErro: "Procure uma casa onde o Cavalo dê um salto em 'L' para atacar o Rei e a Torre ao mesmo tempo."
   },
   {
-    titulo: "9. Cuidado com o Rei!",
-    descricao: "Você quer dar xeque com a Dama, mas não pode deixar ela desprotegida perto do Rei. Onde colocar?",
-    pecas: { "0-4": "bK", "3-4": "wQ", "4-3": "wB", "7-4": "wK" },
-    solucao: { origem: "3-4", destinos: ["1-6"] },
-    explicacaoAcerto: "Excelente raciocínio! Na casa g7, a Dama dá xeque na diagonal e está protegida pelo Bispo.",
-    explicacaoErro: "Se chegar muito perto sem proteção, o próprio Rei preto captura sua Dama! Use a diagonal do Bispo."
+    titulo: "9. Ataque Protegido!",
+    descricao: "Coloque sua Dama na frente do Rei preto para dar xeque, mas em uma casa protegida pelo seu Bispo!",
+    pecas: { "0-4": "bK", "5-4": "wQ", "3-2": "wB", "7-4": "wK" },
+    solucao: { origem: "5-4", destinos: ["1-4"] },
+    explicacaoAcerto: "Excelente raciocínio! Em e7 a Dama dá xeque e o Bispo em c5 protege ela contra o Rei preto.",
+    explicacaoErro: "Observe a diagonal do seu Bispo em c5: avance a Dama até a casa protegida bem na frente do Rei preto!"
   },
   {
     titulo: "10. Desafio Final: Mate com Apoio",
@@ -107,13 +107,6 @@ const DESAFIOS = [
     explicacaoErro: "Quase lá! Coloque a Dama bem na frente do Rei preto (e7), onde o seu Rei branco protege ela."
   }
 ];
-
-// Ajuste fino no desafio 8: garantindo apenas a casa exata que ataca Rei (g8) e Torre (c8) ao mesmo tempo
-// De e4 (4-4) para f6 (2-5): ataca g8 (0-6) e h7/h5/g4/e4/d5/d7... Ops! De f6 (2-5) não ataca c8 (0-2).
-// A casa que ataca g8 (0-6) e c8 (0-2) em L é e7 (1-4)!
-// De e4 (4-4) para e7 não dá em 1 lance de Cavalo. De c6 (2-2) ou d5 (3-3) chega em e7 (1-4)!
-DESAFIOS[7].pecas = { "3-3": "wN", "0-6": "bK", "0-2": "bR", "7-4": "wK" };
-DESAFIOS[7].solucao = { origem: "3-3", destinos: ["1-4"] };
 
 // Variáveis de estado do jogo
 let indiceDesafioAtual = 0;
