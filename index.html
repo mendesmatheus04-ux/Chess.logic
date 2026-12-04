@@ -8,53 +8,73 @@
 </head>
 <body>
   <main class="container-jogo" id="app">
-    <!-- Cabeçalho com título, rodada e vidas -->
-    <header class="cabecalho">
-      <div class="titulo-area">
-        <h1>Do you can see?</h1>
-        <span class="subtitulo">Pensamento Lógico no Xadrez</span>
-      </div>
-
-      <div class="status-area">
-        <div class="indicador" aria-live="polite">
-          <span>Desafio:</span>
-          <strong id="texto-rodada">1 / 10</strong>
-        </div>
-        <div class="indicador" aria-live="polite">
-          <span>Vidas:</span>
-          <strong id="texto-vidas" aria-label="3 vidas">❤️❤️❤️</strong>
-        </div>
-        <button type="button" id="botao-tema" class="botao-secundario" aria-label="Alternar tema claro ou escuro">
-          🌓 Tema
-        </button>
-      </div>
-    </header>
-
-    <!-- Painel com o objetivo da rodada atual -->
-    <section class="painel-desafio" aria-live="polite">
-      <h2 id="titulo-desafio">Carregando desafio...</h2>
-      <p id="descricao-desafio">Observe o tabuleiro com atenção.</p>
-    </section>
-
-    <!-- Tabuleiro 8x8 com coordenadas -->
-    <section class="area-tabuleiro">
+    <!-- Coluna da Esquerda: Tabuleiro em destaque -->
+    <section class="coluna-tabuleiro">
       <div class="tabuleiro-wrapper">
         <div id="tabuleiro" class="tabuleiro" role="grid" aria-label="Tabuleiro de xadrez 8 por 8"></div>
       </div>
     </section>
 
-    <!-- Caixa de explicação após cada jogada -->
-    <section id="caixa-feedback" class="caixa-feedback oculto" aria-live="assertive">
-      <p id="texto-feedback"></p>
-      <button type="button" id="botao-proximo" class="botao-principal">Próximo Desafio</button>
-    </section>
+    <!-- Coluna da Direita: Painel de Controle e Informações -->
+    <aside class="coluna-painel">
+      <!-- Cabeçalho com título, vidas e tema -->
+      <header class="cabecalho">
+        <div class="titulo-area">
+          <div class="logo-badge" aria-hidden="true">♞</div>
+          <div>
+            <h1>Do you can see?</h1>
+            <span class="subtitulo">Pensamento Lógico • 8A</span>
+          </div>
+        </div>
 
-    <!-- Tela final de vitória ou fim de vidas -->
-    <section id="tela-final" class="tela-final oculto" aria-live="polite">
-      <h2 id="titulo-final">Fim de jogo!</h2>
-      <p id="resumo-final"></p>
-      <button type="button" id="botao-reiniciar" class="botao-principal">Jogar Novamente</button>
-    </section>
+        <div class="status-area">
+          <div class="pilula-status pilula-vidas" aria-live="polite" title="Chances restantes">
+            <strong id="texto-vidas" aria-label="3 vidas">❤️❤️❤️</strong>
+          </div>
+
+          <button type="button" id="botao-tema" class="botao-icone" aria-label="Alternar tema claro ou escuro" title="Mudar tema">
+            🌓
+          </button>
+        </div>
+      </header>
+
+      <!-- Barra de Progresso das Fases -->
+      <section class="cartao-progresso" aria-live="polite">
+        <div class="topo-progresso">
+          <span>Progresso do Desafio</span>
+          <strong id="texto-rodada">1 / 10</strong>
+        </div>
+        <div class="trilha-progresso" aria-hidden="true">
+          <div id="barra-progresso" class="preenchimento-progresso" style="width: 10%;"></div>
+        </div>
+      </section>
+
+      <!-- Painel com o objetivo da rodada atual -->
+      <section class="painel-desafio" aria-live="polite">
+        <div class="tag-objetivo">OBJETIVO DA JOGADA</div>
+        <h2 id="titulo-desafio">Carregando desafio...</h2>
+        <p id="descricao-desafio">Observe o tabuleiro com atenção.</p>
+      </section>
+
+      <!-- Caixa de explicação após cada jogada -->
+      <section id="caixa-feedback" class="caixa-feedback oculto" aria-live="assertive">
+        <p id="texto-feedback"></p>
+        <button type="button" id="botao-proximo" class="botao-principal">Próximo Desafio</button>
+      </section>
+
+      <!-- Tela final de vitória ou fim de vidas -->
+      <section id="tela-final" class="tela-final oculto" aria-live="polite">
+        <div class="trofeu-final" aria-hidden="true">🏆</div>
+        <h2 id="titulo-final">Fim de jogo!</h2>
+        <p id="resumo-final"></p>
+        <button type="button" id="botao-reiniciar" class="botao-principal">Jogar Novamente</button>
+      </section>
+
+      <!-- Guia rápido para preencher a HUD de forma útil -->
+      <footer class="guia-rapido">
+        <strong>Como jogar:</strong> Clique em uma peça <strong>branca</strong> para ver os movimentos permitidos e escolha a casa certa para resolver o enigma.
+      </footer>
+    </aside>
   </main>
 
   <script src="game.js"></script>
