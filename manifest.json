@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "do-you-can-see",
+  "title": "Do you can see?",
+  "author": "Matuê",
+  "authorClass": "8A",
+  "discipline": "Pensamento Lógico",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["xadrez", "raciocínio lógico", "estratégia", "tabuleiro"],
+  "description": "Resolva 10 desafios rápidos de xadrez para escapar de ameaças e dar xeque usando o raciocínio lógico.",
+  "instructions": "Clique na peça branca que deseja mover e depois clique na casa de destino no tabuleiro. Você tem 3 vidas para completar os 10 desafios.",
+  "duration": "3 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-12-04"
 }
