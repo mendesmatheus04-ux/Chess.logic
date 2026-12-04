@@ -32,7 +32,7 @@ const DESAFIOS = [
     pecas: { "7-4": "wK", "0-4": "bR", "0-0": "bK" },
     solucao: { origem: "7-4", destinos: ["7-3", "7-5", "6-3", "6-5"] },
     explicacaoAcerto: "Muito bem! Ao sair da coluna 'e', o Rei escapou do ataque em linha reta da Torre.",
-    explicacaoErro: "Cuidado! A Torre ataca em linha reta pela coluna 'e'. Tire o Rei dessa linha!"
+    explicacaoErro: "Essa casa ainda está na linha de ataque da Torre! Pense em como a Torre se movimenta no tabuleiro."
   },
   {
     titulo: "2. Primeiro Xeque!",
@@ -40,7 +40,7 @@ const DESAFIOS = [
     pecas: { "7-0": "wR", "7-4": "wK", "0-4": "bK" },
     solucao: { origem: "7-0", destinos: ["0-0"] },
     explicacaoAcerto: "Excelente! A Torre subiu até a linha 8 e atacou o Rei preto diretamente.",
-    explicacaoErro: "Quase! Para dar xeque, a Torre precisa ficar na mesma linha ou coluna do Rei preto."
+    explicacaoErro: "Esse movimento não ameaça o Rei adversário. Observe as linhas e colunas que levam até ele."
   },
   {
     titulo: "3. Salve a Dama!",
@@ -49,14 +49,14 @@ const DESAFIOS = [
     solucao: {
       origem: "4-4",
       destinos: [
-        "1-1", // Captura o Bispo atacante (melhor jogada!)
+        "1-1",
         "4-3", "4-5", "4-2", "4-6", "4-1", "4-7", "4-0",
         "3-4", "2-4", "5-4", "6-4",
         "3-5", "2-6", "1-7", "5-3", "6-2", "7-1"
       ]
     },
     explicacaoAcerto: "Excelente visão! Capturar o Bispo atacante (ou sair da diagonal dele) salvou sua Dama!",
-    explicacaoErro: "Atenção! O Bispo ataca na diagonal. Se continuar nessa diagonal sem capturá-lo, a Dama será perdida."
+    explicacaoErro: "Cuidado! Sua Dama continua em perigo nessa posição. Analise o alcance do Bispo preto."
   },
   {
     titulo: "4. O Salto do Cavalo",
@@ -64,23 +64,23 @@ const DESAFIOS = [
     pecas: { "5-3": "wN", "7-4": "wK", "2-4": "bK" },
     solucao: { origem: "5-3", destinos: ["3-2", "4-5"] },
     explicacaoAcerto: "Perfeito! O Cavalo saltou em 'L' e atacou o Rei sem que ele possa revidar.",
-    explicacaoErro: "Lembre-se: o Cavalo anda duas casas numa direção e uma para o lado (em L)."
+    explicacaoErro: "A partir dessa casa o Cavalo não alcança o Rei. Calcule os saltos em 'L' possíveis."
   },
   {
     titulo: "5. Defesa na Diagonal!",
-    descricao: "Seu Rei está em xeque pela Torre preta na coluna 'e'. Use seu Bispo branco para capturar a Torre atacante!",
+    descricao: "Seu Rei está em xeque pela Torre preta na coluna 'e'. Use seu Bispo branco para eliminar a ameaça!",
     pecas: { "7-4": "wK", "0-4": "bR", "3-1": "wB", "0-0": "bK" },
     solucao: { origem: "3-1", destinos: ["0-4"] },
     explicacaoAcerto: "Jogada limpa! O Bispo branco cruzou a diagonal de b5 até e8 e eliminou a Torre que dava xeque.",
-    explicacaoErro: "Olhe a diagonal do seu Bispo em b5: ele consegue alcançar e capturar a Torre preta lá em e8!"
+    explicacaoErro: "Seu Rei continua em xeque! Veja qual das suas peças consegue neutralizar o atacante."
   },
   {
     titulo: "6. Captura Defensiva",
-    descricao: "O Cavalo preto está dando xeque no seu Rei. Capture o Cavalo para salvar o Rei!",
+    descricao: "O Cavalo preto está dando xeque no seu Rei. Salve o Rei!",
     pecas: { "7-4": "wK", "5-5": "bN", "5-1": "wR", "0-4": "bK" },
     solucao: { origem: "5-1", destinos: ["5-5"] },
     explicacaoAcerto: "Isso aí! Capturar a peça que está dando xeque é uma das melhores formas de defesa.",
-    explicacaoErro: "Veja qual peça branca consegue alcançar e capturar o Cavalo preto em f3."
+    explicacaoErro: "Não funcionou! Observe todas as suas peças no tabuleiro e veja como acabar com o xeque."
   },
   {
     titulo: "7. Xeque-Mate do Corredor",
@@ -88,7 +88,7 @@ const DESAFIOS = [
     pecas: { "0-6": "bK", "1-5": "bP", "1-6": "bP", "1-7": "bP", "7-0": "wR", "7-4": "wK" },
     solucao: { origem: "7-0", destinos: ["0-0"] },
     explicacaoAcerto: "Xeque-mate! Os próprios peões pretos atrapalharam a fuga do Rei.",
-    explicacaoErro: "Observe a última fileira lá no topo: o Rei preto não tem para onde subir!"
+    explicacaoErro: "Esse lance não dá xeque-mate. Repare onde está o ponto fraco da defesa preta."
   },
   {
     titulo: "8. Ataque Duplo (Garfo)",
@@ -96,23 +96,23 @@ const DESAFIOS = [
     pecas: { "3-3": "wN", "0-6": "bK", "0-2": "bR", "7-4": "wK" },
     solucao: { origem: "3-3", destinos: ["1-4"] },
     explicacaoAcerto: "Jogada de mestre! Esse ataque duplo se chama 'Garfo': o Rei precisa fugir e você ganha a Torre.",
-    explicacaoErro: "Procure uma casa onde o Cavalo dê um salto em 'L' para atacar o Rei e a Torre ao mesmo tempo."
+    explicacaoErro: "Nessa casa o Cavalo não ataca as duas peças ao mesmo tempo. Tente visualizar os saltos em 'L'."
   },
   {
     titulo: "9. Xeque Descoberto!",
-    descricao: "Tire o Bispo branco da frente da Torre para revelar um xeque no Rei preto E capturar a Dama preta!",
+    descricao: "Use suas peças alinhadas para revelar um xeque no Rei preto e ganhar vantagem!",
     pecas: { "0-4": "bK", "4-4": "wB", "7-4": "wR", "1-7": "bQ", "7-0": "wK" },
     solucao: { origem: "4-4", destinos: ["1-7"] },
     explicacaoAcerto: "Brilhante! Ao mover o Bispo, você abriu o caminho da Torre (Xeque Descoberto) e ainda capturou a Dama preta!",
-    explicacaoErro: "Veja que o seu Bispo em e4 está tampando a linha da Torre até o Rei preto. Mova o Bispo capturando a Dama!"
+    explicacaoErro: "Você deixou passar uma oportunidade tática! Observe quais peças estão alinhadas no tabuleiro."
   },
   {
     titulo: "10. Desafio Final: Mate no Canto",
-    descricao: "O Rei preto está encurralado no canto. Dê xeque-mate usando a Dama branca com a proteção do seu Cavalo!",
+    descricao: "O Rei preto está encurralado no canto. Encontre o xeque-mate!",
     pecas: { "0-7": "bK", "1-7": "bP", "2-5": "wN", "5-6": "wQ", "7-4": "wK" },
     solucao: { origem: "5-6", destinos: ["0-6"] },
     explicacaoAcerto: "Xeque-mate perfeito! Em g8 a Dama ataca o Rei preto, está protegida pelo Cavalo em f6 e o Rei não tem para onde fugir!",
-    explicacaoErro: "Suba a Dama pela coluna 'g' até g8: lá ela fica colada no Rei preto e protegida pelo seu Cavalo!"
+    explicacaoErro: "Não é xeque-mate! Lembre-se de que a peça atacante precisa estar protegida para o Rei não capturá-la."
   }
 ];
 
