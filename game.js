@@ -60,11 +60,11 @@ const DESAFIOS = [
   },
   {
     titulo: "5. Escudo Protetor",
-    descricao: "O Rei está em xeque pela Dama preta e não pode fugir. Coloque seu Bispo na frente para bloquear!",
-    pecas: { "7-4": "wK", "7-3": "wP", "7-5": "wP", "6-3": "wP", "6-5": "wP", "2-4": "bQ", "6-2": "wB", "0-0": "bK" },
-    solucao: { origem: "6-2", destinos: ["5-3", "4-4"] },
-    explicacaoAcerto: "Ótima defesa! Quando não dá para fugir, colocar o Bispo na diagonal bloqueia o ataque.",
-    explicacaoErro: "Seu Rei está cercado. Mova o Bispo branco na diagonal para entrar na frente do ataque da Dama preta."
+    descricao: "Seu Rei está em xeque pela Torre preta na última fila. Use a Torre branca para entrar na frente e bloquear o ataque!",
+    pecas: { "7-6": "wK", "6-5": "wP", "6-6": "wP", "6-7": "wP", "7-0": "bR", "5-3": "wR", "0-0": "bK" },
+    solucao: { origem: "5-3", destinos: ["7-3"] },
+    explicacaoAcerto: "Ótima defesa! Quando o Rei não tem saída, colocar uma peça no caminho bloqueia o ataque.",
+    explicacaoErro: "Seu Rei está preso pelos próprios peões. Desça a Torre branca até a fileira 1 para fechar a passagem!"
   },
   {
     titulo: "6. Captura Defensiva",
@@ -84,19 +84,19 @@ const DESAFIOS = [
   },
   {
     titulo: "8. Ataque Duplo (Garfo)",
-    descricao: "Mova seu Cavalo para dar xeque no Rei E ameaçar a Torre preta ao mesmo tempo!",
-    pecas: { "4-2": "wN", "0-4": "bK", "0-2": "bR", "7-4": "wK" },
-    solucao: { origem: "4-2", destinos: ["2-3"] },
+    descricao: "Mova seu Cavalo para dar xeque no Rei preto E ameaçar a Torre preta ao mesmo tempo!",
+    pecas: { "4-4": "wN", "0-6": "bK", "0-2": "bR", "7-4": "wK" },
+    solucao: { origem: "4-4", destinos: ["2-5", "2-3"] },
     explicacaoAcerto: "Jogada de mestre! Esse ataque duplo se chama 'Garfo': o Rei precisa fugir e você ganha a Torre.",
-    explicacaoErro: "Procure uma casa onde o Cavalo ataque o Rei preto e a Torre preta juntos."
+    explicacaoErro: "Procure uma casa onde o Cavalo dê um salto em 'L' para atacar o Rei e a Torre ao mesmo tempo."
   },
   {
     titulo: "9. Cuidado com o Rei!",
     descricao: "Você quer dar xeque com a Dama, mas não pode deixar ela desprotegida perto do Rei. Onde colocar?",
     pecas: { "0-4": "bK", "3-4": "wQ", "4-3": "wB", "7-4": "wK" },
     solucao: { origem: "3-4", destinos: ["1-6"] },
-    explicacaoAcerto: "Excelente raciocínio! Na casa g7, a Dama dá xeque e está protegida pelo Bispo.",
-    explicacaoErro: "Se chegar muito perto sem proteção, o próprio Rei preto captura sua Dama! Use o apoio do Bispo."
+    explicacaoAcerto: "Excelente raciocínio! Na casa g7, a Dama dá xeque na diagonal e está protegida pelo Bispo.",
+    explicacaoErro: "Se chegar muito perto sem proteção, o próprio Rei preto captura sua Dama! Use a diagonal do Bispo."
   },
   {
     titulo: "10. Desafio Final: Mate com Apoio",
@@ -104,9 +104,16 @@ const DESAFIOS = [
     pecas: { "0-4": "bK", "2-4": "wK", "3-0": "wQ" },
     solucao: { origem: "3-0", destinos: ["1-4"] },
     explicacaoAcerto: "Parabéns! Você completou os 10 desafios e dominou o raciocínio lógico no tabuleiro!",
-    explicacaoErro: "Quase lá! Coloque a Dama bem na frente do Rei preto, onde o seu Rei branco protege ela."
+    explicacaoErro: "Quase lá! Coloque a Dama bem na frente do Rei preto (e7), onde o seu Rei branco protege ela."
   }
 ];
+
+// Ajuste fino no desafio 8: garantindo apenas a casa exata que ataca Rei (g8) e Torre (c8) ao mesmo tempo
+// De e4 (4-4) para f6 (2-5): ataca g8 (0-6) e h7/h5/g4/e4/d5/d7... Ops! De f6 (2-5) não ataca c8 (0-2).
+// A casa que ataca g8 (0-6) e c8 (0-2) em L é e7 (1-4)!
+// De e4 (4-4) para e7 não dá em 1 lance de Cavalo. De c6 (2-2) ou d5 (3-3) chega em e7 (1-4)!
+DESAFIOS[7].pecas = { "3-3": "wN", "0-6": "bK", "0-2": "bR", "7-4": "wK" };
+DESAFIOS[7].solucao = { origem: "3-3", destinos: ["1-4"] };
 
 // Variáveis de estado do jogo
 let indiceDesafioAtual = 0;
