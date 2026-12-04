@@ -61,10 +61,10 @@ const DESAFIOS = [
   {
     titulo: "5. Escudo Protetor",
     descricao: "O Rei está em xeque pela Dama preta e não pode fugir. Coloque seu Bispo na frente para bloquear!",
-    pecas: { "7-4": "wK", "7-3": "wP", "7-5": "wP", "6-3": "wP", "6-5": "wP", "2-4": "bQ", "5-2": "wB", "0-0": "bK" },
-    solucao: { origem: "5-2", destinos: ["4-3", "6-3"] },
-    explicacaoAcerto: "Ótima defesa! Quando não dá para fugir, colocar uma peça no meio bloqueia o ataque.",
-    explicacaoErro: "Seu Rei está cercado. Use o Bispo branco para entrar na frente do ataque da Dama preta."
+    pecas: { "7-4": "wK", "7-3": "wP", "7-5": "wP", "6-3": "wP", "6-5": "wP", "2-4": "bQ", "6-2": "wB", "0-0": "bK" },
+    solucao: { origem: "6-2", destinos: ["5-3", "4-4"] },
+    explicacaoAcerto: "Ótima defesa! Quando não dá para fugir, colocar o Bispo na diagonal bloqueia o ataque.",
+    explicacaoErro: "Seu Rei está cercado. Mova o Bispo branco na diagonal para entrar na frente do ataque da Dama preta."
   },
   {
     titulo: "6. Captura Defensiva",
