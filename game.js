@@ -91,12 +91,12 @@ const DESAFIOS = [
     explicacaoErro: "Procure uma casa onde o Cavalo dê um salto em 'L' para atacar o Rei e a Torre ao mesmo tempo."
   },
   {
-    titulo: "9. Ataque Protegido!",
-    descricao: "Coloque sua Dama na frente do Rei preto para dar xeque, mas em uma casa protegida pelo seu Bispo!",
-    pecas: { "0-4": "bK", "5-4": "wQ", "3-2": "wB", "7-4": "wK" },
-    solucao: { origem: "5-4", destinos: ["1-4"] },
-    explicacaoAcerto: "Excelente raciocínio! Em e7 a Dama dá xeque e o Bispo em c5 protege ela contra o Rei preto.",
-    explicacaoErro: "Observe a diagonal do seu Bispo em c5: avance a Dama até a casa protegida bem na frente do Rei preto!"
+    titulo: "9. Xeque Descoberto!",
+    descricao: "Tire o Bispo branco da frente da Torre para revelar um xeque no Rei preto E capturar a Dama preta!",
+    pecas: { "0-4": "bK", "4-4": "wB", "7-4": "wR", "1-7": "bQ", "7-0": "wK" },
+    solucao: { origem: "4-4", destinos: ["1-7"] },
+    explicacaoAcerto: "Brilhante! Ao mover o Bispo, você abriu o caminho da Torre (Xeque Descoberto) e ainda capturou a Dama preta!",
+    explicacaoErro: "Veja que o seu Bispo em e4 está tampando a linha da Torre até o Rei preto. Mova o Bispo capturando a Dama!"
   },
   {
     titulo: "10. Desafio Final: Mate com Apoio",
