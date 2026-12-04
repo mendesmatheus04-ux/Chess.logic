@@ -38,7 +38,7 @@ const DESAFIOS = [
     titulo: "2. Primeiro Xeque!",
     descricao: "Use sua Torre branca para dar xeque no Rei preto.",
     pecas: { "7-0": "wR", "7-4": "wK", "0-4": "bK" },
-    solucao: { origem: "7-0", destinos: ["0-0", "7-4"] }, // 0-0 dá xeque na linha 8
+    solucao: { origem: "7-0", destinos: ["0-0"] },
     explicacaoAcerto: "Excelente! A Torre subiu até a linha 8 e atacou o Rei preto diretamente.",
     explicacaoErro: "Quase! Para dar xeque, a Torre precisa ficar na mesma linha ou coluna do Rei preto."
   },
@@ -108,14 +108,12 @@ const DESAFIOS = [
   }
 ];
 
-// Ajuste fino no desafio 2 para evitar movimento impossível (7-4 tem o Rei branco)
-DESAFIOS[1].solucao.destinos = ["0-0"];
-
 // Variáveis de estado do jogo
 let indiceDesafioAtual = 0;
 let vidas = 3;
 let acertos = 0;
 let casaSelecionada = null;
+let movimentosValidosAtual = [];
 let estadoTabuleiro = {};
 let jogoBloqueado = false;
 let tempoInicio = Date.now();
@@ -138,6 +136,124 @@ const elBotaoTema = document.getElementById("botao-tema");
 // Letras das colunas do tabuleiro
 const COLUNAS = ["a", "b", "c", "d", "e", "f", "g", "h"];
 
+// =========================================================
+// REGRAS DE MOVIMENTO DO XADREZ
+// =========================================================
+function dentroDoTabuleiro(l, c) {
+  return l >= 0 && l < 8 && c >= 0 && c < 8;
+}
+
+function obterMovimentosValidos(origem, tabuleiro) {
+  const peca = tabuleiro[origem];
+  if (!peca) return [];
+
+  const cor = peca[0]; // 'w' ou 'b'
+  const tipo = peca[1]; // 'P', 'R', 'N', 'B', 'Q', 'K'
+  const [linha, col] = origem.split("-").map(Number);
+  const movimentos = [];
+
+  // Função auxiliar para peças que deslizam (Torre, Bispo, Dama)
+  function adicionarDeslizamento(direcoes) {
+    for (const [dl, dc] of direcoes) {
+      let l = linha + dl;
+      let c = col + dc;
+      while (dentroDoTabuleiro(l, c)) {
+        const coord = `${l}-${c}`;
+        const alvo = tabuleiro[coord];
+        if (!alvo) {
+          movimentos.push(coord);
+        } else {
+          if (alvo[0] !== cor) {
+            movimentos.push(coord); // Pode capturar peça inimiga
+          }
+          break; // Para ao encontrar qualquer peça no caminho
+        }
+        l += dl;
+        c += dc;
+      }
+    }
+  }
+
+  if (tipo === "R") {
+    // Torre: linhas retas (horizontal e vertical)
+    adicionarDeslizamento([[-1, 0], [1, 0], [0, -1], [0, 1]]);
+  } else if (tipo === "B") {
+    // Bispo: apenas diagonais
+    adicionarDeslizamento([[-1, -1], [-1, 1], [1, -1], [1, 1]]);
+  } else if (tipo === "Q") {
+    // Dama: linhas retas + diagonais
+    adicionarDeslizamento([
+      [-1, 0], [1, 0], [0, -1], [0, 1],
+      [-1, -1], [-1, 1], [1, -1], [1, 1]
+    ]);
+  } else if (tipo === "N") {
+    // Cavalo: saltos em 'L'
+    const saltos = [
+      [-2, -1], [-2, 1], [-1, -2], [-1, 2],
+      [1, -2], [1, 2], [2, -1], [2, 1]
+    ];
+    for (const [dl, dc] of saltos) {
+      const l = linha + dl;
+      const c = col + dc;
+      if (dentroDoTabuleiro(l, c)) {
+        const coord = `${l}-${c}`;
+        const alvo = tabuleiro[coord];
+        if (!alvo || alvo[0] !== cor) {
+          movimentos.push(coord);
+        }
+      }
+    }
+  } else if (tipo === "K") {
+    // Rei: 1 casa em qualquer direção
+    for (let dl = -1; dl <= 1; dl++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        if (dl === 0 && dc === 0) continue;
+        const l = linha + dl;
+        const c = col + dc;
+        if (dentroDoTabuleiro(l, c)) {
+          const coord = `${l}-${c}`;
+          const alvo = tabuleiro[coord];
+          if (!alvo || alvo[0] !== cor) {
+            movimentos.push(coord);
+          }
+        }
+      }
+    }
+  } else if (tipo === "P") {
+    // Peão: anda para frente e captura na diagonal
+    const dir = cor === "w" ? -1 : 1;
+    const linhaInicial = cor === "w" ? 6 : 1;
+
+    // 1 casa à frente
+    const l1 = linha + dir;
+    if (dentroDoTabuleiro(l1, col) && !tabuleiro[`${l1}-${col}`]) {
+      movimentos.push(`${l1}-${col}`);
+      // 2 casas à frente se estiver na posição inicial
+      const l2 = linha + dir * 2;
+      if (linha === linhaInicial && !tabuleiro[`${l2}-${col}`]) {
+        movimentos.push(`${l2}-${col}`);
+      }
+    }
+
+    // Capturas na diagonal
+    for (const dc of [-1, 1]) {
+      const cDiag = col + dc;
+      if (dentroDoTabuleiro(l1, cDiag)) {
+        const alvo = tabuleiro[`${l1}-${cDiag}`];
+        if (alvo && alvo[0] !== cor) {
+          movimentos.push(`${l1}-${cDiag}`);
+        }
+      }
+    }
+  }
+
+  return movimentos;
+}
+
+// =========================================================
+// FLUXO DO JOGO
+// =========================================================
+
 // Inicializa o jogo ao carregar a página
 function iniciarJogo() {
   indiceDesafioAtual = 0;
@@ -154,6 +270,7 @@ function carregarDesafio(indice) {
   const desafio = DESAFIOS[indice];
   estadoTabuleiro = { ...desafio.pecas };
   casaSelecionada = null;
+  movimentosValidosAtual = [];
   jogoBloqueado = false;
 
   elTextoRodada.textContent = `${indice + 1} / ${DESAFIOS.length}`;
@@ -191,6 +308,11 @@ function desenharTabuleiro() {
 
       if (casaSelecionada === coord) {
         casa.classList.add("selecionada");
+      }
+
+      // Mostra bolinha nas casas permitidas pelas regras da peça
+      if (movimentosValidosAtual.includes(coord)) {
+        casa.classList.add("movimento-valido");
       }
 
       // Acessibilidade: nome da casa (ex: e4)
@@ -235,6 +357,7 @@ function clicarNaCasa(coord) {
   if (!casaSelecionada) {
     if (pecaClicada && pecaClicada.startsWith("w")) {
       casaSelecionada = coord;
+      movimentosValidosAtual = obterMovimentosValidos(coord, estadoTabuleiro);
       desenharTabuleiro();
     }
     return;
@@ -243,6 +366,7 @@ function clicarNaCasa(coord) {
   // Se clicou na mesma peça, desmarca
   if (casaSelecionada === coord) {
     casaSelecionada = null;
+    movimentosValidosAtual = [];
     desenharTabuleiro();
     return;
   }
@@ -250,11 +374,17 @@ function clicarNaCasa(coord) {
   // Se clicou em outra peça branca, troca a seleção
   if (pecaClicada && pecaClicada.startsWith("w")) {
     casaSelecionada = coord;
+    movimentosValidosAtual = obterMovimentosValidos(coord, estadoTabuleiro);
     desenharTabuleiro();
     return;
   }
 
-  // Tenta realizar o movimento da peça selecionada até a casa clicada
+  // Bloqueia movimentos que quebram as regras da peça no xadrez
+  if (!movimentosValidosAtual.includes(coord)) {
+    return;
+  }
+
+  // Tenta realizar o movimento válido da peça selecionada até a casa clicada
   verificarJogada(casaSelecionada, coord);
 }
 
@@ -269,6 +399,7 @@ function verificarJogada(origem, destino) {
   delete estadoTabuleiro[origem];
   estadoTabuleiro[destino] = pecaMovida;
   casaSelecionada = null;
+  movimentosValidosAtual = [];
   desenharTabuleiro();
 
   jogoBloqueado = true;
